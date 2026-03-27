@@ -1,0 +1,1832 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to Uzbekiston</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }  
+        
+        :root {
+            --primary: #1e90ff;
+            --secondary: #00bfff;
+            --accent: #ff6b6b;
+            --dark: #0a0e27;
+            --light: #f8f9fa;
+            --white: #ffffff;
+            --text: #1a1a1a;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            overflow-x: hidden;
+        }
+
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--light);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, var(--primary), var(--secondary));
+            border-radius: 6px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(180deg, var(--secondary), var(--primary));
+        }
+
+        /* ===== KEYFRAME ANIMATIONS ===== */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        @keyframes glow {
+            0%, 100% {
+                box-shadow: 0 0 20px rgba(30, 144, 255, 0.5), inset 0 0 20px rgba(30, 144, 255, 0.1);
+            }
+            50% {
+                box-shadow: 0 0 50px rgba(0, 191, 255, 0.8), inset 0 0 20px rgba(0, 191, 255, 0.2);
+            }
+        }
+
+        @keyframes rotate360 {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.5;
+            }
+        }
+
+        @keyframes scaleUp {
+            from {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: -1000px 0;
+            }
+            100% {
+                background-position: 1000px 0;
+            }
+        }
+
+        /* ===== HEADER & NAV ===== */
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #4facfe 75%, #00f2fe 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 8s ease infinite;
+            color: var(--white);
+            padding: 15px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        @keyframes gradientShift {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .header-container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2em;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3);
+            animation: fadeInDown 0.8s ease;
+        }
+
+        .logo i {
+            animation: float 3s ease infinite;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 8px;
+            flex-wrap: wrap;
+            animation: fadeInDown 0.8s ease 0.2s both;
+        }
+
+        .nav-menu a {
+            color: var(--white);
+            text-decoration: none;
+            padding: 12px 22px;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-menu a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.2);
+            transition: left 0.3s ease;
+            z-index: -1;
+        }
+
+        .nav-menu a:hover::before {
+            left: 100%;
+        }
+
+        .nav-menu a:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 6px;
+        }
+
+        .hamburger span {
+            width: 28px;
+            height: 3px;
+            background: var(--white);
+            border-radius: 5px;
+            transition: 0.3s;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(-45deg) translate(-8px, 8px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(45deg) translate(-8px, -8px);
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #4facfe 75%, #00f2fe 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            color: var(--white);
+            padding: 200px 20px 100px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            margin-top: 60px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 5.5em;
+            margin-bottom: 20px;
+            text-shadow: 4px 4px 8px rgba(0, 0, 0, 0.4);
+            font-weight: 900;
+            letter-spacing: 3px;
+            line-height: 1.2;
+        }
+
+        .hero .subtitle {
+            font-size: 1.8em;
+            margin-bottom: 40px;
+            font-style: italic;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3);
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+            margin: 50px auto;
+            max-width: 900px;
+        }
+
+        .stat-box {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.1));
+            padding: 30px 25px;
+            border-radius: 15px;
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            animation: slideInUp 0.8s ease;
+            transition: all 0.3s ease;
+        }
+
+        .stat-box:nth-child(2) {
+            animation-delay: 0.1s;
+        }
+
+        .stat-box:nth-child(3) {
+            animation-delay: 0.2s;
+        }
+
+        .stat-box:nth-child(4) {
+            animation-delay: 0.3s;
+        }
+
+        .stat-box:hover {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.2));
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .stat-box h3 {
+            font-size: 2.5em;
+            margin-bottom: 8px;
+            font-weight: 900;
+        }
+
+        .stat-box p {
+            font-size: 1em;
+            opacity: 0.95;
+        }
+
+        .cta-buttons {
+            margin-top: 50px;
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1.2s ease;
+        }
+
+        .btn {
+            padding: 18px 45px;
+            font-size: 1.1em;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-block;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.2);
+            transition: left 0.3s ease;
+            z-index: -1;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: var(--white);
+            box-shadow: 0 12px 30px rgba(245, 87, 108, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 18px 45px rgba(245, 87, 108, 0.6);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.2);
+            color: var(--white);
+            border: 2px solid var(--white);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.35);
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        /* ===== CONTAINER ===== */
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ===== SECTIONS ===== */
+        section {
+            margin: 100px 0;
+            padding: 80px 50px;
+            background: var(--white);
+            border-radius: 25px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            animation: fadeInUp 0.8s ease;
+        }
+
+        section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5em;
+            color: var(--primary);
+            margin-bottom: 40px;
+            position: relative;
+            padding-bottom: 25px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-weight: 900;
+        }
+
+        section h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 120px;
+            height: 6px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
+            border-radius: 5px;
+            box-shadow: 0 5px 15px rgba(30, 144, 255, 0.3);
+        }
+
+        section h2 i {
+            margin-right: 15px;
+            color: var(--secondary);
+        }
+
+        /* ===== ABOUT SECTION ===== */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-text {
+            animation: slideInLeft 0.8s ease;
+        }
+
+        .about-text p {
+            font-size: 1.15em;
+            margin-bottom: 25px;
+            color: #555;
+            line-height: 1.9;
+        }
+
+        .about-image {
+            animation: slideInRight 0.8s ease;
+            position: relative;
+        }
+
+        .about-image::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 20px;
+            z-index: -1;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            border-radius: 20px;
+            box-shadow: 0 25px 50px rgba(30, 144, 255, 0.3);
+            transition: all 0.3s ease;
+            border: 5px solid var(--white);
+        }
+
+        .about-image img:hover {
+            transform: translate(-5px, -5px);
+            box-shadow: 0 35px 70px rgba(30, 144, 255, 0.5);
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .info-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 35px 30px;
+            border-radius: 15px;
+            color: var(--white);
+            box-shadow: 0 12px 30px rgba(102, 126, 234, 0.3);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .info-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            transition: left 0.3s ease;
+            z-index: 0;
+        }
+
+        .info-card:hover::before {
+            left: 100%;
+        }
+
+        .info-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 50px rgba(102, 126, 234, 0.5);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .info-card i {
+            font-size: 3em;
+            margin-bottom: 15px;
+            display: block;
+            position: relative;
+            z-index: 1;
+        }
+
+        .info-card h3 {
+            margin-bottom: 10px;
+            font-size: 1.4em;
+            font-weight: 700;
+            position: relative;
+            z-index: 1;
+        }
+
+        .info-card p {
+            position: relative;
+            z-index: 1;
+            font-size: 1em;
+        }
+
+        /* ===== HISTORY SECTION ===== */
+        .history-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 35px;
+            margin-top: 50px;
+        }
+
+        .history-card {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(245, 87, 108, 0.2);
+            transition: all 0.3s ease;
+            animation: fadeInUp 0.8s ease;
+            border: 3px solid transparent;
+        }
+
+        .history-card:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .history-card:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        .history-card:nth-child(4) {
+            animation-delay: 0.6s;
+        }
+
+        .history-card:hover {
+            transform: translateY(-20px);
+            box-shadow: 0 30px 70px rgba(245, 87, 108, 0.4);
+            border-color: #f5576c;
+        }
+
+        .history-card-image {
+            width: 100%;
+            height: 280px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5em;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .history-card-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .history-card:hover .history-card-image {
+            transform: scale(1.1);
+        }
+
+        .history-card-content {
+            padding: 35px;
+            color: var(--text);
+        }
+
+        .history-card h3 {
+            font-size: 2em;
+            margin-bottom: 15px;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .history-card p {
+            line-height: 1.8;
+            font-size: 1em;
+            color: #666;
+        }
+
+        /* ===== CULTURE SECTION ===== */
+        .culture-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .culture-item {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 40px 35px;
+            border-radius: 20px;
+            color: var(--white);
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 3px solid transparent;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.2);
+        }
+
+        .culture-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s ease;
+            z-index: 0;
+        }
+
+        .culture-item:hover::before {
+            left: 100%;
+        }
+
+        .culture-item:hover {
+            transform: translateY(-20px);
+            box-shadow: 0 25px 60px rgba(102, 126, 234, 0.4);
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+
+        .culture-icon {
+            font-size: 4.5em;
+            margin-bottom: 20px;
+            display: block;
+            animation: float 3s ease infinite;
+            position: relative;
+            z-index: 1;
+        }
+
+        .culture-item h3 {
+            font-size: 1.7em;
+            margin-bottom: 15px;
+            font-weight: 700;
+            position: relative;
+            z-index: 1;
+        }
+
+        .culture-item p {
+            font-size: 1em;
+            line-height: 1.7;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ===== ATTRACTIONS SECTION ===== */
+        .attractions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 35px;
+            margin-top: 50px;
+        }
+
+        .attraction-card {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            animation: slideInUp 0.8s ease;
+        }
+
+        .attraction-card:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .attraction-card:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        .attraction-card:nth-child(4) {
+            animation-delay: 0.6s;
+        }
+
+        .attraction-card:hover {
+            transform: translateY(-20px);
+            box-shadow: 0 25px 60px rgba(30, 144, 255, 0.25);
+        }
+
+        .attraction-image {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4.5em;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .attraction-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.3s ease;
+        }
+
+        .attraction-card:hover .attraction-image img {
+            transform: scale(1.1);
+            filter: brightness(0.9);
+        }
+
+        .attraction-info {
+            padding: 30px;
+        }
+
+        .attraction-info h3 {
+            font-size: 1.7em;
+            color: var(--primary);
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .attraction-info p {
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 15px;
+            font-size: 1em;
+        }
+
+        .rating {
+            color: #ffc107;
+            font-size: 1.2em;
+            font-weight: 600;
+        }
+
+        /* ===== GALLERY SECTION ===== */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 50px;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            height: 350px;
+            cursor: pointer;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            animation: fadeInUp 0.8s ease;
+            border: 5px solid var(--white);
+        }
+
+        .gallery-item:nth-child(n+2) {
+            animation-delay: 0.2s;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.4s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.15) rotate(3deg);
+            filter: brightness(0.7) saturate(1.2);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(30, 144, 255, 0.8), rgba(0, 191, 255, 0.8));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-text {
+            color: var(--white);
+            font-size: 1.8em;
+            font-weight: 700;
+            text-align: center;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        /* ===== FOOD SECTION ===== */
+        .food-showcase {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .food-card {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            animation: fadeInUp 0.8s ease;
+            border: 3px solid transparent;
+        }
+
+        .food-card:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .food-card:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        .food-card:nth-child(4) {
+            animation-delay: 0.6s;
+        }
+
+        .food-card:nth-child(5) {
+            animation-delay: 0.8s;
+        }
+
+        .food-card:nth-child(6) {
+            animation-delay: 1s;
+        }
+
+        .food-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 25px 60px rgba(245, 87, 108, 0.25);
+            border-color: #f5576c;
+        }
+
+        .food-image {
+            width: 100%;
+            height: 230px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4em;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .food-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.3s ease;
+        }
+
+        .food-card:hover .food-image img {
+            transform: scale(1.1);
+            filter: brightness(0.9);
+        }
+
+        .food-info {
+            padding: 25px;
+        }
+
+        .food-info h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 1.6em;
+            font-weight: 700;
+        }
+
+        .food-info p {
+            color: #666;
+            font-size: 1em;
+            line-height: 1.7;
+        }
+
+        /* ===== FACTS SECTION ===== */
+        .facts-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .fact-item {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            padding: 40px 35px;
+            border-radius: 20px;
+            color: var(--white);
+            box-shadow: 0 15px 40px rgba(79, 172, 254, 0.3);
+            transition: all 0.3s ease;
+            border-left: 6px solid rgba(255, 255, 255, 0.3);
+            animation: slideInUp 0.8s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .fact-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.1);
+            transition: width 0.3s ease;
+        }
+
+        .fact-item:nth-child(2) {
+            animation-delay: 0.1s;
+        }
+
+        .fact-item:nth-child(3) {
+            animation-delay: 0.2s;
+        }
+
+        .fact-item:nth-child(4) {
+            animation-delay: 0.3s;
+        }
+
+        .fact-item:nth-child(5) {
+            animation-delay: 0.4s;
+        }
+
+        .fact-item:nth-child(6) {
+            animation-delay: 0.5s;
+        }
+
+        .fact-item:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 25px 60px rgba(79, 172, 254, 0.5);
+            border-left-color: var(--white);
+        }
+
+        .fact-item:hover::before {
+            width: 100%;
+        }
+
+        .fact-number {
+            font-size: 3em;
+            font-weight: 900;
+            margin-bottom: 10px;
+            opacity: 0.8;
+            position: relative;
+            z-index: 1;
+        }
+
+        .fact-item h3 {
+            font-size: 1.5em;
+            margin-bottom: 12px;
+            font-weight: 700;
+            position: relative;
+            z-index: 1;
+        }
+
+        .fact-item p {
+            font-size: 1em;
+            line-height: 1.8;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #4facfe 75%, #00f2fe 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 8s ease infinite;
+            color: var(--white);
+            padding: 80px 20px 30px;
+            margin-top: 100px;
+        }
+
+        .footer-content {
+            max-width: 1600px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 25px;
+            font-size: 1.5em;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 15px;
+        }
+
+        .footer-section a {
+            color: rgba(255, 255, 255, 0.85);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .footer-section a:hover {
+            color: var(--white);
+            padding-left: 12px;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icons a {
+            display: inline-flex;
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            font-size: 1.3em;
+            border: 2px solid transparent;
+        }
+
+        .social-icons a:hover {
+            background: var(--white);
+            color: var(--primary);
+            transform: translateY(-8px) rotate(360deg);
+            border-color: var(--primary);
+        }
+
+        .footer-bottom {
+            border-top: 2px solid rgba(255, 255, 255, 0.2);
+            padding-top: 30px;
+            text-align: center;
+        }
+
+        .footer-bottom p {
+            margin-bottom: 10px;
+            font-size: 1em;
+        }
+
+        /* ===== BACK TO TOP BUTTON ===== */
+        .back-to-top {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--white);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8em;
+            box-shadow: 0 10px 30px rgba(30, 144, 255, 0.4);
+            transition: all 0.3s ease;
+            z-index: 999;
+            animation: glow 2s ease infinite;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 45px rgba(30, 144, 255, 0.6);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.8em;
+            }
+
+            .hero .subtitle {
+                font-size: 1.2em;
+            }
+
+            .nav-menu {
+                display: none;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .about-image img {
+                height: 350px;
+            }
+
+            section {
+                padding: 50px 25px;
+            }
+
+            section h2 {
+                font-size: 2.3em;
+            }
+
+            .hero-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .gallery {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.8em;
+            }
+
+            .logo {
+                font-size: 1.4em;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            section h2 {
+                font-size: 1.8em;
+            }
+
+            .history-grid,
+            .attractions-grid,
+            .food-showcase {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ===== HEADER ===== -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <i class="fas fa-map-location-dot"></i>
+                O'ZBEKISTON
+            </div>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="#home">Bosh Sahifa</a></li>
+                    <li><a href="#about">Haqida</a></li>
+                    <li><a href="#history">Tarix</a></li>
+                    <li><a href="#culture">Madaniyat</a></li>
+                    <li><a href="#attractions">Joylar</a></li>
+                    <li><a href="#food">Taomlar</a></li>
+                    <li><a href="#gallery">Galereya</a></li>
+                    <li><a href="#contact">Aloqa</a></li>
+                </ul>
+            </nav>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== HERO SECTION ===== -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>🇺🇿 O'ZBEKISTON</h1>
+            <p class="subtitle">"Tillaangan Sharq" - Markaziy Asiyanin Gavlari</p>
+            
+            <div class="hero-stats">
+                <div class="stat-box">
+                    <h3>36M+</h3>
+                    <p>Aholisi</p>
+                </div>
+                <div class="stat-box">
+                    <h3>447K km²</h3>
+                    <p>Hududi</p>
+                </div>
+                <div class="stat-box">
+                    <h3>2500+</h3>
+                    <p>Yillik Tarix</p>
+                </div>
+                <div class="stat-box">
+                    <h3>33</h3>
+                    <p>Viloyat</p>
+                </div>
+            </div>
+
+            <div class="cta-buttons">
+                <a href="#about" class="btn btn-primary"><i class="fas fa-arrow-down"></i> Batafsil O'qish</a>
+                <a href="#contact" class="btn btn-secondary"><i class="fas fa-phone"></i> Aloqa</a>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+        <!-- ===== ABOUT SECTION ===== -->
+        <section id="about">
+            <h2><i class="fas fa-info-circle"></i> O'ZBEKISTON HAQIDA</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>
+                        O'zbekiston - Markaziy Asiyadagi eng ko'p aholi jonli davlat. Milliy hamjamiyat, 
+                        boyitgan madaniyat va tarixiy merosni saqlagan bu el jahon tarixida muhim rol o'ynab kelmoqda. 
+                        Qadim Ipak yo'li bo'ylab joylashgan bu davlat savdo va madaniyatning muhim markazi edi.
+                    </p>
+                    <p>
+                        O'zbekistan, rasmiy nomi "O'zbekiston Respublikasi", mustaqillikning yo'lida qadim 
+                        qo'yilgan qadam bilan rivojlanmoqda. Shahar madaniyatlari va qishloq hayotning 
+                        tahlukasiz aralashuvi bu davlatni alohida qiladi.
+                    </p>
+                    <p>
+                        Samarqand, Buxoro, Xiva va Toshkent kabi shaharlari jahon madaniyat markazi sifatida tanilgan. 
+                        Her bir shaharning o'zining alohida tarixi, me'morchilik asarlari va madaniy merosi mavjud.
+                    </p>
+
+                    <div class="info-grid">
+                        <div class="info-card">
+                            <i class="fas fa-location-dot"></i>
+                            <h3>Poytaxt</h3>
+                            <p>Toshkent</p>
+                        </div>
+                        <div class="info-card">
+                            <i class="fas fa-users"></i>
+                            <h3>Aholisi</h3>
+                            <p>36+ Million</p>
+                        </div>
+                        <div class="info-card">
+                            <i class="fas fa-language"></i>
+                            <h3>Til</h3>
+                            <p>O'zbek</p>
+                        </div>
+                        <div class="info-card">
+                            <i class="fas fa-money-bill"></i>
+                            <h3>Valyuta</h3>
+                            <p>So'M (UZS)</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTuNSV7BAU2QkC3ZYrBHf06jQQYiGQkpvFoQw&s" alt="O'zbekiston Shahar Manzarasi">
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== HISTORY SECTION ===== -->
+        <section id="history">
+            <h2><i class="fas fa-hourglass-end"></i> TARIXIY MEROS</h2>
+            <p style="font-size: 1.15em; margin-bottom: 30px; color: #666; line-height: 1.8;">
+                O'zbekiston qadim tarix va madaniyatning bogʻi hisoblanadi. Quyidagi shaharlar jahon 
+                madaniyatining eng muhim markazi sifatida qayd etiladi. Har birining o'zining xususiyati va tarixi bor.
+            </p>
+            <div class="history-grid">
+                <div class="history-card">
+                    <div class="history-card-image">🕌</div>
+                    <div class="history-card-content">
+                        <h3>Samarqand</h3>
+                        <p>
+                            Qadimgi Ipak Yo'lining asosiy markazi. Amir Temur va uning sulolasi qurilgan 
+                            go'zal binolar Registon, Gur-e-Amir va Bibi Xonum masjidigini o'z ichiga oladi. 
+                            1220-yilda Chingiz Xonning bosqinidan keyin qayta qurilgan shahardir.
+                        </p>
+                    </div>
+                </div>
+                <div class="history-card">
+                    <div class="history-card-image">🏛️</div>
+                    <div class="history-card-content">
+                        <h3>Buxoro</h3>
+                        <p>
+                            Qur'on o'qitiladigan islom dunyosining asosiy markazi. Qadim madrasalar, 
+                            mescidlar va bazaarlar shu yerda joylashgan. Buxoro "Qodimiy Rim" nomida 
+                            tanilgan bo'lib, 2000 yildan ortiq tarix bilan bo'ysunadi.
+                        </p>
+                    </div>
+                </div>
+                <div class="history-card">
+                    <div class="history-card-image">🐪</div>
+                    <div class="history-card-content">
+                        <h3>Xiva</h3>
+                        <p>
+                            Divor bilan o'ralgan, to'liq saqlanib qolgan qadimgi shahri. Ichan-Qal'a 
+                            UNESCO Jahon Merosining bir qismi. Xiva 1806-yilda Qoq Orc (Qoq Qal'a) 
+                            sifatida asosan Xiva Xonligi markazi edi.
+                        </p>
+                    </div>
+                </div>
+                <div class="history-card">
+                    <div class="history-card-image">🕯️</div>
+                    <div class="history-card-content">
+                        <h3>Toshkent</h3>
+                        <p>
+                            O'zbekistonning poytaxti va eng katta shahri. Shahar qadim va zamonaviy 
+                            merosini o'z ichiga oladi. Toshkent 1966-yilning zulfu tundusida katta 
+                            zilzila bilan buzilgan, ammo beri qayta qurilgan.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== CULTURE SECTION ===== -->
+        <section id="culture">
+            <h2><i class="fas fa-palette"></i> MADANIYAT VA SAN'AT</h2>
+            <p style="font-size: 1.15em; margin-bottom: 30px; color: #666; line-height: 1.8;">
+                O'zbek madaniyati yuqori sineq va sun'at ko'nikmalariga boy. Qadim va zamonaviy 
+                uslublar bu davlatning madaniy tarixida oʻz oʻrnini tutadi. O'zbek xalqi san'at, musiqa va adabiyotga 
+                juda muhtoj va bu sohada dunyo miqyosida mashhur.
+            </p>
+            <div class="culture-container">
+                <div class="culture-item">
+                    <span class="culture-icon">🎨</span>
+                    <h3>Tebrezdori</h3>
+                    <p>O'zbek xalqi qadimdan hunarmandchlik bilan mashhur. Koʻkkasalma va rezlama san'ati jahonda tanilgan va bugungi kunda ham davom etib kelmoqda.</p>
+                </div>
+                <div class="culture-item">
+                    <span class="culture-icon">🎵</span>
+                    <h3>Musiqa</h3>
+                    <p>"Shashmakom" va "Sato" kabi xalqona qo'shiqlar O'zbek musiqasining asosini tashkil etadi. UNESCO dunyosi merosi sifatida tan olingan.</p>
+                </div>
+                <div class="culture-item">
+                    <span class="culture-icon">📚</span>
+                    <h3>Adabiyot</h3>
+                    <p>Mirzo Muhammad Haydar, Alisher Navoi va boshqa buyuk shoir va yozuvchilari dunyo adabiyotiga o'z hisso qoshdilarga. Ularga 1441-1501 davrida mehnat qilganlar.</p>
+                </div>
+                <div class="culture-item">
+                    <span class="culture-icon">💃</span>
+                    <h3>Raqslash</h3>
+                    <p>O'zbek milliy raqlari hamjamiyat hayotining muhim qismi bo'lib, ziyofatlarda va bayramlar tadbir etiladi. Har bir mintaqa o'zining xususiyatli raqlari bor.</p>
+                </div>
+                <div class="culture-item">
+                    <span class="culture-icon">🧵</span>
+                    <h3>To'qimachilik</h3>
+                    <p>Rang-barang ipak va gazga toʻq naqshlari oʻzbekistonning hunarmandchlik meros istichboq qiladi. Bu san'at qadim vaqtlardan bugungi kunga qadar saqlanib kelyapti.</p>
+                </div>
+                <div class="culture-item">
+                    <span class="culture-icon">🏺</span>
+                    <h3>Seramika</h3>
+                    <p>Rishton va Gazallihoyada qadimdan seramika hunarmandligi rivojlanib kelib, endi ham davom etmoqda. "Tog' rang" deb ataladigan rang alohida bo'lib turadi.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== ATTRACTIONS SECTION ===== -->
+        <section id="attractions">
+            <h2><i class="fas fa-camera"></i> KO'RIK ARZIMLI JOYLAR</h2>
+            <p style="font-size: 1.15em; margin-bottom: 30px; color: #666; line-height: 1.8;">
+                O'zbekiston turizmning uchta asosiy marokaziga ega: Samarqand, Buxoro va Xiva. 
+                Quyidagi joylar mutlaqo ko'rib chiqish kerak va har birining o'z tarixi va me'morchilik ahamiyati bor.
+            </p>
+            <div class="attractions-grid">
+                <div class="attraction-card">
+                    <div class="attraction-image">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRUJZyQvkwi33DI8dVzpe6ajq8037ftWmhZsQ&s" alt="Registon Samarqand">
+                    </div>
+                    <div class="attraction-info">
+                        <h3>Registon</h3>
+                        <p>Samarqandning eng go'zal maydoni. Uch katta medressaning o'n-oʻn yillik naqshlari bilan bezalgan. Ko'k va turkuaz ranglarda naqshlar shaxsiyy nimani tashkil etadi.</p>
+                        <div class="rating">⭐⭐⭐⭐⭐ (5.0/5)</div>
+                    </div>
+                </div>
+                <div class="attraction-card">
+                    <div class="attraction-image">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/3/36/Bibi-Khanym_Mosque_%288145400614%29.jpg" alt="Bibi Xonum Masjidi">
+                    </div>
+                    <div class="attraction-info">
+                        <h3>Bibi Xonum</h3>
+                        <p>Amir Temurning rafiqasi uchun qurilgan mashhur masjid. Samarqandning eng buyuk masjidiglaridan biri. O'n tort minorasi va mir-i arabsining asarlari hayratlanarlick.</p>
+                        <div class="rating">⭐⭐⭐⭐⭐ (4.9/5)</div>
+                    </div>
+                </div>
+                <div class="attraction-card">
+                    <div class="attraction-image">
+                        <img src="https://uzbekistan.travel/storage/app/media/Rasmlar/cropped-images/shutterstock_1409913623-0-0-0-0-1737971122.jpg" alt="Ichan-Qal'a Xiva">
+                    </div>
+                    <div class="attraction-info">
+                        <h3>Ichan-Qal'a</h3>
+                        <p>Xivaning divor bilan o'ralgan qadimgi shahri. UNESCO Jahon Merosining bir qismi. Qadim medresalar, mescidlar va saroy binolari shu yerda saqlanib qolgan.</p>
+                        <div class="rating">⭐⭐⭐⭐⭐ (4.8/5)</div>
+                    </div>
+                </div>
+                <div class="attraction-card">
+                    <div class="attraction-image">
+                        <img src="https://xabar.uz/static/crop/3/3/920__95_3330797762.jpg" alt="Amir Temur Qabri">
+                    </div>
+                    <div class="attraction-info">
+                        <h3>Gur-e-Amir</h3>
+                        <p>Amir Temurning qabri joylashgan binosi. Qadimgi me'morchilik san'atning go'zal namunasi. Ko'k gumalogon (gunbazi) uning eng ajoyib qismi hisoblanadi.</p>
+                        <div class="rating">⭐⭐⭐⭐⭐ (4.7/5)</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== GALLERY SECTION ===== -->
+        <section id="gallery">
+            <h2><i class="fas fa-images"></i> GALEREYA</h2>
+            <p style="font-size: 1.15em; margin-bottom: 30px; color: #666; line-height: 1.8;">
+                O'zbekistonning eng go'zal va tarixiy joylarining suratlar. Har bir rasm O'zbekistonning 
+                turli burchaklaridan olingan bo'lib, davlatning go'zligi va dadxohligi aks ettirilgan.
+            </p>
+            <div class="gallery">
+                <div class="gallery-item">
+                    <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2d/46/f4/74/caption.jpg?w=600&h=-1&s=1" alt="Samarqand Shahri">
+                    <div class="gallery-overlay">
+                        <div class="gallery-text">Samarqand</div>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://dolorestravel.com/uploads/ModelContentRow/361/service_content-6242f87b79d05.jpg" alt="Buxoro Bazaar">
+                    <div class="gallery-overlay">
+                        <div class="gallery-text">Buxoro</div>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://uzbekistan.travel/storage/app/media/Otabek/asosiydagi%20rasmlar/cropped-images/2079897013-0-0-0-0-1728537570.jpg" alt="Xiva Qal'asi">
+                    <div class="gallery-overlay">
+                        <div class="gallery-text">Xiva</div>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://central-asia.guide/wp-content/uploads/2025/04/Tashkent-new-center-high-rise-architecture-1024x682.jpg" alt="Toshkent Shahri">
+                    <div class="gallery-overlay">
+                        <div class="gallery-text">Toshkent</div>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://peakvisor.com/photo/Uzbekistan-mountains-landscape.jpg" alt="Tog' Manzarasi">
+                    <div class="gallery-overlay">
+                        <div class="gallery-text">Tog' Manzarasi</div>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://uzbek-travel.com/images/cms/data/chorsu_bazar.jpg" alt="Qadimgi Bazaar">
+                    <div class="gallery-overlay">
+                        <div class="gallery-text">Qadimgi Bazaar</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== FOOD SECTION ===== -->
+        <section id="food">
+            <h2><i class="fas fa-utensils"></i> O'ZBEK TAOMBIRI</h2>
+            <p style="font-size: 1.15em; margin-bottom: 30px; color: #666; line-height: 1.8;">
+                O'zbek taomi butun dunyoda mashhur. Quyidagi taomlar O'zbekistonning milliy boniyligi 
+                sifatida qayd etiladi va har bir taom ta'rih hamda mehnati bilan tayyorlangan. 
+                Qadim Ipak yo'li bo'ylab savdo va taomlar ham hamda tartibda borgan.
+            </p>
+            <div class="food-showcase">
+                <div class="food-card">
+                    <div class="food-image">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQpk9wGpdXHiFxm_Za9lKih-g9es3zFdTFukw&s" alt="O'zbek Palovi">
+                    </div>
+                    <div class="food-info">
+                        <h3>🍚 Palov</h3>
+                        <p>O'zbek plovning asosiy tarkibiga guruch, gusht, sabzavot va moy kiradi. Har bir viloyatning o'zining maxsus tayyorlanish usuli bor. Tadi mashhur va xushbo'y.</p>
+                    </div>
+                </div>
+                <div class="food-card">
+                    <div class="food-image">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTrN191EgQBsECG2ahygY9BuUno5_wp6PDUZA&s" alt="Sho'rva">
+                    </div>
+                    <div class="food-info">
+                        <h3>🍲 Sho'rva</h3>
+                        <p>Asli gusht asosida tayyorlangan sho'rva. Plov bilan birga ovqat stoli bo'limida o'rin tutadi. Mumkin mosh, noxat va sabzavot bilan ham tayyorlansa.</p>
+                    </div>
+                </div>
+                <div class="food-card">
+                    <div class="food-image">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ18F8Qequy39d8R7hQSdI2BMeDS4QjbBAvQw&s" alt="Manti">
+                    </div>
+                    <div class="food-info">
+                        <h3>🥟 Manti</h3>
+                        <p>O'zbek mantisiga guruch, gusht, soġan va bumalar kirib, sho'rva bilan birga suvga tushiriladi. Bulka qalam bilan og'iz takiga tushiriladi.</p>
+                    </div>
+                </div>
+                <div class="food-card">
+                    <div class="food-image">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRWzcAC063KdVGfMeWA607lHWO8ezvsX8Maag&s" alt="Lagʻmon">
+                    </div>
+                    <div class="food-info">
+                        <h3>🍝 Lagʻmon</h3>
+                        <p>Uzun spagettiday makaron va go'sht, sabzavot bilan birga tayyorlangan adashan taomi. Qizdirilgan sabzavot va go'sht bilan aralashtiriladi.</p>
+                    </div>
+                </div>
+                <div class="food-card">
+                    <div class="food-image">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ155qfXPiY0fud9rVCR1kLLD4t-HD5G6yMOg&s" alt="Chopon">
+                    </div>
+                    <div class="food-info">
+                        <h3>🥙 Chopon</h3>
+                        <p>O'zbek choponiga gusht, sabzavot, quandli sabzavot bilan tayyorlangan milliy taomi. Sotib olingan parchimda sumdga o'ralib beriladi.</p>
+                    </div>
+                </div>
+                <div class="food-card">
+                    <div class="food-image">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQjlHiSMdOSgTky8FOiPSUmsZyQ0czQMSVsrQ&s" alt="Somsa">
+                    </div>
+                    <div class="food-info">
+                        <h3>🥬 Somsa</h3>
+                        <p>Yopon bilan o'ralgan gushti bilan to'ldirilgan shorin taomi. Toza yoꞌg'ida qizdiriladi. Tuzli va mazzali taomi bilan mashhur.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== FACTS SECTION ===== -->
+        <section>
+            <h2><i class="fas fa-lightbulb"></i> QIZIQARLI FAKTLAR</h2>
+            <p style="font-size: 1.15em; margin-bottom: 30px; color: #666; line-height: 1.8;">
+                O'zbekiston haqidagi ozining qiziqarli va notanish faktlari. Bu faktlar davlatning 
+                tarix, madaniyat va ahamiyatini ko'rsatib turadi.
+            </p>
+            <div class="facts-container">
+                <div class="fact-item">
+                    <div class="fact-number">1</div>
+                    <h3>Markaziy Asiyadagi Eng Ko'p Aholili Davlat</h3>
+                    <p>O'zbekiston 36 milliondan ortiq aholisi bilan Markaziy Asiyadagi eng ko'p aholi jonli davlatdir. Tashkent shahri yakkam asosiy shahardir.</p>
+                </div>
+                <div class="fact-item">
+                    <div class="fact-number">2</div>
+                    <h3>Qadim Ipak Yo'li Markazi</h3>
+                    <p>Samarqand va Buxoro Qadim Ipak Yo'lining asosiy o'tish punkti va savdo markazlari edi. Bu davlatlar o'rtasidagi savdo juda kuchli edi.</p>
+                </div>
+                <div class="fact-item">
+                    <div class="fact-number">3</div>
+                    <h3>Dunyodagi Eng Katta Paxta Ishlab Chiqaruvchi</h3>
+                    <p>O'zbekiston dunyodagi eng katta paxta ishlab chiqaruvchi davlatlardan biri bo'lib, butun dunyoga paxta eksporti qiladi. Paxta sohasi asosiy korxona.</p>
+                </div>
+                <div class="fact-item">
+                    <div class="fact-number">4</div>
+                    <h3>Aral Dengizi Masalasi</h3>
+                    <p>Aral dengizi ichki dengizlardan biri bo'lib, O'zbekiston va Qozoqiston o'rtasida joylashgan. Tabiat muhofaza uchun muhim masala hisoblanadi.</p>
+                </div>
+                <div class="fact-item">
+                    <div class="fact-number">5</div>
+                    <h3>Qoʻq Suvli Deviatiga Chegarasi</h3>
+                    <p>O'zbekiston to'rtta davlatga qayriy chegaraga kiradi: Qozoqiston, Qirgʻiziston, Tojikiston va Afғoniston. Shu sabab geo-siyosiy ahamiyati juda katta.</p>
+                </div>
+                <div class="fact-item">
+                    <div class="fact-number">6</div>
+                    <h3>UNESCO Jahon Merosi Shaharlari</h3>
+                    <p>Samarqand, Buxoro va Xiva UNESCO Jahon Merosi Ro'yxatida mavjud bo'lib, ularni jahondagi eng muhim tarixiy joylar qiladi. Tarixni saqlash muhim.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== CONTACT SECTION ===== -->
+        <section id="contact">
+            <h2><i class="fas fa-envelope"></i> ALOQA</h2>
+            <p style="font-size: 1.15em; margin-bottom: 30px; color: #666; line-height: 1.8;">
+                O'zbekiston haqida batafsil ma'lumot olish uchun biz bilan bog'laning. 
+                Quyidagi kontakt ma'lumotlar orqali biz bilan savol-javob ko'rishingiz mumkin.
+            </p>
+            <div class="info-grid" style="margin-top: 40px;">
+                <div class="info-card">
+                    <i class="fas fa-phone"></i>
+                    <h3></h3>
+                    <p></p>
+                </div>
+                <div class="info-card">
+                    <i class="fas fa-envelope"></i>
+                    <h3></h3>
+                    <p></p>
+                </div>
+                <div class="info-card">
+                    <i class="fas fa-map-location-dot"></i>
+                    <h3>Manzil</h3>
+                    <p>Toshkent, O'zbekiston</p>
+                </div>
+                <div class="info-card">
+                    <i class="fas fa-globe"></i>
+                    <h3></h3>
+                    <p></p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Haqida</h3>
+                <p>O'zbekiston - Markaziy Asiyadagi eng go'zal davlatlardan biri. Qadim madaniyat va zamonaviy amaliyot unga alohida joy beradi. Davlat tarixiga boy va ajoyib.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Foydali Havolalar</h3>
+                <ul>
+                    <li><a href="#home">Bosh Sahifa</a></li>
+                    <li><a href="#about">Haqida</a></li>
+                    <li><a href="#history">Tarix</a></li>
+                    <li><a href="#culture">Madaniyat</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Qo'shimcha</h3>
+                <ul>
+                    <li><a href="#attractions">Joylar</a></li>
+                    <li><a href="#food">Taomlar</a></li>
+                    <li><a href="#gallery">Galereya</a></li>
+                    <li><a href="#contact">Aloqa</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Ijtimoiy Tarmoqlar</h3>
+                <div class="social-icons">
+                    <a href="https://www.facebook.com" target="_blank" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.twitter.com" target="_blank" title="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="https://www.instagram.com" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.youtube.com" target="_blank" title="YouTube"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 O'zbekiston - Tillaangan Sharq | Barcha huquqlar saqlanib qolingan</p>
+            <p>Yaratuvchi: Professional Web Developer | Telefon: +998 (90) XXX-XX-XX</p>
+            <p style="margin-top: 15px; font-size: 0.9em; opacity: 0.8;">Dizayn va Dizayn: 2026 | Optimizatsiyalangan Barcha Qurilmalar uchun ✨</p>
+        </div>
+    </footer>
+
+    <!-- ===== BACK TO TOP BUTTON ===== -->
+    <button class="back-to-top" id="backToTop">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!-- ===== JAVASCRIPT ===== -->
+    <script>
+        // Hamburger Menu
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+
+        // Back to Top Button
+        const backToTopBtn = document.getElementById('backToTop');
+
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopBtn.style.display = 'flex';
+            } else {
+                backToTopBtn.style.display = 'none';
+            }
+        });
+
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Smooth scrolling for internal links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Active navigation link
+        window.addEventListener('scroll', () => {
+            let current = '';
+            document.querySelectorAll('section').forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            document.querySelectorAll('.nav-menu a').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.style.borderBottom = '3px solid #fff';
+                } else {
+                    link.style.borderBottom = 'none';
+                }
+            });
+        });
+
+        console.log('🇺🇿 O\'zbekiston Ultra Pro Sayt Yuklandi - Welcome to Uzbekistan!');
+    </script>
+</body>
+</html>
